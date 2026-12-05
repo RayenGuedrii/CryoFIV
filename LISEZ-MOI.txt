@@ -1,0 +1,113 @@
+==========================================================
+   SPERM CRYO MANAGEMENT - GUIDE DE DEMARRAGE RAPIDE
+==========================================================
+
+Cette application gere les cuves de cryoconservation avec une
+base de donnees Excel locale et sauvegarde automatique.
+
+
+----------------------------------------------------------
+AVANT TOUT : LIBERER DE L'ESPACE DISQUE
+----------------------------------------------------------
+La construction de l'application a besoin d'environ 1 a 2 Go
+d'espace libre sur le disque C:.
+
+Si votre disque est plein, RIEN ne pourra fonctionner.
+
+Pour liberer de la place :
+  1. Menu Demarrer -> tapez "Nettoyage de disque" -> ouvrez-le
+  2. Choisissez le disque C:, cochez tout, validez
+  3. Videz la Corbeille
+  4. Supprimez les gros fichiers inutiles dans Telechargements
+
+Verifiez l'espace : Explorateur -> Ce PC -> barre sous C:
+Visez au moins 2 Go libres.
+
+
+----------------------------------------------------------
+ETAPE 1 : INSTALLER NODE.JS (une seule fois)
+----------------------------------------------------------
+  - Allez sur https://nodejs.org
+  - Telechargez la version LTS
+  - Installez en cliquant Suivant partout
+
+
+----------------------------------------------------------
+ETAPE 2 : CONSTRUIRE L'APPLICATION (un double-clic)
+----------------------------------------------------------
+  - Double-cliquez sur le fichier  INSTALLER.bat
+  - Une fenetre noire s'ouvre et fait tout automatiquement
+    (cela prend quelques minutes, ne fermez pas la fenetre)
+  - Si Windows affiche un avertissement bleu :
+    cliquez "Informations complementaires" -> "Executer quand meme"
+  - A la fin, le dossier "dist" s'ouvre tout seul
+
+
+----------------------------------------------------------
+ETAPE 3 : INSTALLER ET OUVRIR
+----------------------------------------------------------
+  - Dans le dossier "dist", trouvez le fichier qui finit par :
+        Setup 1.0.0.exe
+  - Double-cliquez dessus pour installer l'application
+  - Un raccourci apparait sur le Bureau
+
+A partir de la, ouvrez l'application en double-cliquant sur
+ce raccourci. Vous n'aurez plus jamais besoin du terminal.
+
+
+----------------------------------------------------------
+APERCU RAPIDE (sans installation)
+----------------------------------------------------------
+Pour juste voir l'interface sans rien installer :
+double-cliquez sur  src\index.html  (s'ouvre dans le navigateur).
+ATTENTION : dans ce mode, la sauvegarde Excel ne marche pas.
+C'est uniquement un apercu.
+
+
+----------------------------------------------------------
+OU SONT MES DONNEES ?
+----------------------------------------------------------
+Le fichier database.xlsx est cree automatiquement dans :
+  C:\Users\<VotreNom>\AppData\Roaming\Sperm Cryo Management\
+
+Le chemin exact est affiche dans l'application,
+page "Import/Export Excel".
+
+
+----------------------------------------------------------
+IDENTIFIANTS DE CONNEXION
+----------------------------------------------------------
+A l'ouverture, l'application demande un identifiant et un
+mot de passe.
+
+Les comptes sont definis dans le fichier  src\users.js
+(il n'est pas inclus dans le depot, pour proteger les mots de passe).
+
+POUR CREER OU MODIFIER LES COMPTES :
+  1. Copiez  src\users.example.js  et renommez la copie  users.js
+  2. Ouvrez  src\users.js  avec le Bloc-notes
+  3. Modifiez ou ajoutez des lignes, par exemple :
+        window.CRYO_USERS = [
+          { username: "admin", password: "monNouveauMotDePasse" },
+          { username: "marie", password: "unAutreMotDePasse" }
+        ];
+  4. Enregistrez le fichier.
+  (Si l'application est deja construite en .exe, refaites
+   l'etape de construction pour appliquer le changement.)
+
+L'identifiant de la personne connectee est enregistre dans
+l'historique des mouvements (qui a fait quoi, et quand).
+
+
+----------------------------------------------------------
+NOTATION DES FICHIERS EXCEL (IMPORT)
+----------------------------------------------------------
+Un fichier Excel = un canister.
+Nom du fichier :  feuille_E9.xlsx
+  -> E = nom de la cuve
+  -> 9 = numero du canister
+Le tableau de bord regroupe les canisters par cuve.
+
+
+==========================================================
+

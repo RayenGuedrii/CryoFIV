@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Identifiants de connexion locaux
+src/users.js
+# Bases et exports Excel (donnees patients)
+*.xlsx
+*.xls
+*.zip
+npx
